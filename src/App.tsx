@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Bell, Search, Plus, Minus, Send, ChevronDown, UtensilsCrossed, AlertTriangle, Printer, CreditCard, Banknote, Smartphone, LayoutDashboard, RefreshCw, WifiOff, X, Download, Users, Package, UserCog, Settings as SettingsIcon, ClipboardList, ChefHat, ArrowLeftRight } from 'lucide-react'
+import { Bell, Search, Plus, Minus, Send, ChevronDown, UtensilsCrossed, AlertTriangle, Printer, CreditCard, Banknote, Smartphone, LayoutDashboard, RefreshCw, WifiOff, X, Download, Users, Package, UserCog, Settings as SettingsIcon, ClipboardList, ChefHat, ArrowLeftRight, Menu as MenuIcon } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Ingredient, MenuItem, POSOrder, TableInfo, StaffMember, Settings, View, OrderLine, ShiftRecord } from './types'
 
@@ -92,7 +92,8 @@ export default function App(){
  const [tables,setTables]=usePersisted<TableInfo[]>('eo_tables',seedTables); const [orders,setOrders]=usePersisted<POSOrder[]>('eo_orders',seedOrders); const [staff,setStaff]=usePersisted<StaffMember[]>('eo_staff',seedStaff)
  const [settings,setSettings]=usePersisted<Settings>('eo_settings',{restaurant:'Ember & Oak',serviceFee:5,vat:false,tableCount:8,refreshInterval:30,logoImage:'',seatLabels:['S-1','S-2','S-3','S-4','S-5','S-6','S-7']})
  const [shifts,setShifts]=usePersisted<ShiftRecord[]>('eo_shifts',[])
- const [clock,setClock]=useState(new Date()); const network=useOfflineSync(); const [notifications,setNotifications]=useState(true); const [activeTable,setActiveTable]=useState(4); const [modal,setModal]=useState<string|null>(null); const [toast,setToast]=useState<{title:string;detail:string}|null>(null)
+ const [clock,setClock]=useState(new Date()); const network=useOfflineSync(); const [notifications,setNotifications]=useState(true); const [mobileNav,setMobileNav]=useState(false); const [activeTable,setActiveTable]=useState(4); const [modal,setModal]=useState<string|null>(null); const [toast,setToast]=useState<{title:string;detail:string}|null>(null)
+ const [mobileNavOpen,setMobileNavOpen]=useState(false)
  useEffect(()=>{const id=setInterval(()=>setClock(new Date()),30000);return()=>clearInterval(id)},[])
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(null),3000);return()=>clearTimeout(id)},[toast])
  const beep=()=>{try{const ctx=new AudioContext();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=880;gain.gain.value=.08;osc.start();setTimeout(()=>{osc.stop();ctx.close()},220)}catch{}}
@@ -109,9 +110,11 @@ export default function App(){
  if(screen==='waiter') return <div className="dedicated-screen waiter-screen"><div className="dedicated-title"><div><b>{settings.restaurant}</b><span> Waiter Ordering</span></div><div>{eatTime()} EAT</div></div><CustomerOrdering tableId={activeTable} tables={tables} setTables={setTables} menu={menu} staff={staff} settings={settings} setView={setView} sendOrder={sendOrder}/><WaiterOrderBoard orders={orders}/><Toast toast={toast}/></div>
 
  return <div className="app">
-  <header className="topbar"><div className="brand"><div className="brand-mark"><UtensilsCrossed size={20}/></div><span>{settings.restaurant}</span></div>
-   <nav>{(['Dashboard','Orders','Menu','Tables','Inventory','Staff','Reports','Settings','Kitchen Display','Customer Order View'] as View[]).map(v=><button key={v} className={`nav-link ${view===v?'active':''}`} onClick={()=>setView(v)}>{v==='Kitchen Display'?'KDS':v}</button>)}</nav>
+  <header className="topbar"><button className="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded={mobileNav} onClick={()=>setMobileNav(v=>!v)}><MenuIcon size={22}/></button><div className="brand"><div className="brand-mark"><UtensilsCrossed size={20}/></div><span>{settings.restaurant}</span></div>
+   <nav className={mobileNav?'mobile-nav-open':''}>{(['Dashboard','Orders','Menu','Tables','Inventory','Staff','Reports','Settings','Kitchen Display','Customer Order View'] as View[]).map(v=><button key={v} className={`nav-link ${view===v?'active':''}`} onClick={()=>{setView(v);setMobileNav(false)}}>{v==='Kitchen Display'?'KDS':v}</button>)}</nav>
+   {mobileNav&&<button className="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" onClick={()=>setMobileNav(false)}/>}
    <div className="top-actions"><span className="live-date">{eatDate()} • {eatTime()} EAT</span><div className="bell-wrap"><button className="icon-btn" aria-label="Notifications" onClick={()=>setNotifications(v=>!v)}><Bell size={18}/>{notifications&&<i/>}</button>{notifications&&<div className="alert-drawer"><b>Notifications</b><p>Avocado stock is low</p><p>Sourdough Buns need restock</p></div>}</div><button className="role">Owner • {settings.restaurant}<ChevronDown size={14}/></button>{settings.logoImage?<img className="diner-logo" src={settings.logoImage} alt="Diner logo"/>:<div className="avatar">OA</div>}</div>
+   <button className="mobile-nav-toggle" aria-label="Toggle navigation" onClick={()=>setMobileNavOpen(o=>!o)}>{mobileNavOpen?<X size={20}/>:<MenuIcon size={20}/>}</button>
   </header>
   <main>
    {view==='Dashboard'&&<Dashboard tables={tables} occupied={occupied} ingredients={ingredients} setView={setView} setActiveTable={setActiveTable}/>} 
@@ -126,6 +129,9 @@ export default function App(){
    {view==='Settings'&&<SettingsView settings={settings} setSettings={setSettings} setTables={setTables} tables={tables} menu={menu} network={network}/>} 
   </main>
   <footer><span>Last updated: {eatTime()} EAT</span><span><RefreshCw size={13}/> Auto-refresh every {settings.refreshInterval}s</span><span>Ember & Oak POS v2.4.1</span></footer>
+  {mobileNavOpen&&<div className="mobile-nav"><div className="mobile-nav-content"><button className="close" onClick={()=>setMobileNavOpen(false)}><X size={18}/></button>
+   <nav>{(['Dashboard','Orders','Menu','Tables','Inventory','Staff','Reports','Settings','Kitchen Display','Customer Order View'] as View[]).map(v=><button key={v} className={`nav-link ${view===v?'active':''}`} onClick={()=>{setView(v);setMobileNavOpen(false)}}>{v==='Kitchen Display'?'KDS':v}</button>)}</nav>
+  </div></div>}
  </div>
 }
 
