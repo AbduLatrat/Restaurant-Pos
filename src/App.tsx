@@ -343,3 +343,16 @@ function KDS({orders,setOrders,onReady}:{orders:POSOrder[];setOrders:(value:POSO
  const shown=kdsView==='Active'?active:served
  return <div className="page kds"><PageTitle title="Kitchen Display System"/><div className="filter-row"><button className={kdsView==='Active'?'active':''} onClick={()=>setKdsView('Active')}>Active ({active.length})</button><button className={kdsView==='Served Today'?'active':''} onClick={()=>setKdsView('Served Today')}>Served Today ({served.length})</button></div><div className="kds-grid">{shown.map(order=><article className="ticket" key={order.id}><header><b>{order.tableId?`Table ${order.tableId}${order.seatNo?` • ${order.seatNo}`:''}`:order.type}</b><span className={`badge ${order.status==='Ready'||order.status==='Served'?'green':'orange'}`}>{order.status}</span></header><small>{order.id} • {order.type} • {new Date(order.createdAt).toLocaleString('en-GB')} • {order.waiterName||'No waiter'}</small><div>{order.lines.map((line,index)=><div className="ticket-line" key={`${line.itemId}-${index}`}><b>{line.qty}× {line.name}</b>{line.localFood&&<small>Local: {line.localFood}</small>}{line.sauce&&<small>Sauce: {line.sauce}</small>}{line.note&&<small>Note: {line.note}</small>}</div>)}</div>{kdsView==='Active'&&<button className="primary full" onClick={()=>advance(order)}>{order.status==='New'?'Start preparing':order.status==='Preparing'?'Mark ready':'Mark served'}</button>}</article>)}</div></div>
 }
+
+function PageTitle({title,action}:{title:string;action?:React.ReactNode}){
+ return <div className="page-title"><h1>{title}</h1>{action&&<div className="page-title-actions">{action}</div>}</div>
+}
+
+function Modal({title,close,children}:{title:string;close:()=>void;children:React.ReactNode}){
+ return <div className="modal-backdrop" onClick={close}><section className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={event=>event.stopPropagation()}><header><h2>{title}</h2><button className="icon-btn" type="button" aria-label="Close dialog" onClick={close}><X size={18}/></button></header>{children}</section></div>
+}
+
+function Toast({toast}:{toast:{title:string;detail:string}|null}){
+ if(!toast)return null
+ return <div role="status" className="app-toast" style={{position:'fixed',right:20,bottom:20,zIndex:100,background:'#282625',color:'#fff',padding:'14px 18px',borderRadius:10,boxShadow:'0 8px 28px #0003'}}><b>{toast.title}</b><div>{toast.detail}</div></div>
+}

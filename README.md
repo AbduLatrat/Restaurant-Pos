@@ -2,6 +2,18 @@
 
 A local-first React + TypeScript restaurant POS web system.
 
+## Live GitHub Pages site
+
+- Main application: [https://abdulatrat.github.io/Restaurant-Pos/](https://abdulatrat.github.io/Restaurant-Pos/)
+- Admin Dashboard: [https://abdulatrat.github.io/Restaurant-Pos/?screen=admin](https://abdulatrat.github.io/Restaurant-Pos/?screen=admin)
+- Cashier / POS: [https://abdulatrat.github.io/Restaurant-Pos/?screen=cashier](https://abdulatrat.github.io/Restaurant-Pos/?screen=cashier)
+- Kitchen Display: [https://abdulatrat.github.io/Restaurant-Pos/?screen=kds](https://abdulatrat.github.io/Restaurant-Pos/?screen=kds)
+- Waiter Ordering: [https://abdulatrat.github.io/Restaurant-Pos/?screen=waiter](https://abdulatrat.github.io/Restaurant-Pos/?screen=waiter)
+- Hotel Reception Desk: [https://abdulatrat.github.io/Restaurant-Pos/?screen=reception](https://abdulatrat.github.io/Restaurant-Pos/?screen=reception)
+- Housekeeping & Maintenance: [https://abdulatrat.github.io/Restaurant-Pos/?screen=operations](https://abdulatrat.github.io/Restaurant-Pos/?screen=operations)
+
+GitHub Pages is built and deployed automatically when changes are pushed to the `main` branch. Allow the GitHub Actions deployment to finish before opening the updated site.
+
 ## Run locally
 
 ```bash
@@ -17,7 +29,7 @@ Dedicated screens:
 - Cashier / POS: `http://localhost:5173/?screen=cashier`
 - Kitchen Display: `http://localhost:5173/?screen=kds`
 - Waiter Ordering: `http://localhost:5173/?screen=waiter`
-- Hotel Reception Desk: `http://localhost:5173/reception`
+- Hotel Reception Desk: `http://localhost:5173/?screen=reception`
 - Housekeeping & Maintenance: `http://localhost:5173/?screen=operations`
 
 The Owner/Admin navigation includes **Rooms** for room inventory, occupancy, guest check-in logs, and hotel revenue. Hotel Operations has Housekeeping and Maintenance tabs. Hotel checkout receipts use the company name and logo configured in Settings and can be printed or saved as a named, one-page PDF. The Reception Desk does not provide an Admin link.

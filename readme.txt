@@ -3,13 +3,24 @@ EMBER & OAK - RESTAURANT & HOTEL MANAGEMENT SYSTEM
 
 ADMIN DASHBOARD AND FIVE OPERATION SCREENS
 
+LIVE GITHUB PAGES LINKS
+Main application: https://abdulatrat.github.io/Restaurant-Pos/
+Admin Dashboard: https://abdulatrat.github.io/Restaurant-Pos/?screen=admin
+Cashier / POS: https://abdulatrat.github.io/Restaurant-Pos/?screen=cashier
+Kitchen Display: https://abdulatrat.github.io/Restaurant-Pos/?screen=kds
+Waiter Ordering: https://abdulatrat.github.io/Restaurant-Pos/?screen=waiter
+Hotel Reception Desk: https://abdulatrat.github.io/Restaurant-Pos/?screen=reception
+Housekeeping & Maintenance: https://abdulatrat.github.io/Restaurant-Pos/?screen=operations
+
+GitHub Pages is automatically rebuilt when changes are pushed to the main branch. Wait for the GitHub Actions deployment to finish before checking the updated site.
+
 The system provides an Admin Dashboard and five dedicated operation screens. Housekeeping and Maintenance share the Hotel Operations screen and can be switched using its tabs. Open these links after starting the development server:
 
 - Admin Dashboard: http://localhost:5173/?screen=admin
 - Cashier / POS: http://localhost:5173/?screen=cashier
 - Kitchen Display (KDS): http://localhost:5173/?screen=kds
 - Waiter Ordering: http://localhost:5173/?screen=waiter
-- Hotel Reception Desk: http://localhost:5173/reception
+- Hotel Reception Desk: http://localhost:5173/?screen=reception
 - Housekeeping & Maintenance: http://localhost:5173/?screen=operations
 
 The Owner/Admin dashboard also includes a Rooms section for room inventory, occupancy, reservations, guest check-ins, folios, hotel staff activity, and hotel revenue. Hotel Operations has separate Housekeeping and Maintenance tabs. The reception screen does not include an Admin navigation link.
