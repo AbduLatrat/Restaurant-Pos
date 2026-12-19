@@ -6,7 +6,7 @@ export interface Ingredient {id:string;name:string;quantity:number;unit:string;c
 export interface OrderLine {itemId:string;name:string;price:number;qty:number;note:string;seatNo?:string;localFood?:string;sauce?:string}
 export interface POSOrder {id:string;tableId?:number;seatNo?:string;type:'Dine-in'|'Takeaway'|'Delivery';lines:OrderLine[];status:OrderStatus;subtotal:number;serviceFee:number;total:number;createdAt:string;payment?:string;waiterName?:string}
 export interface TableInfo {id:number;status:TableStatus;guests:number;orderId?:string;bill:number;elapsed:number}
-export interface StaffMember {id:string;name:string;role:string;status:'Active'|'Off duty'|'Fired';orders:number;sales:number;shiftName?:string;shiftStart?:string;shiftEnd?:string;firedAt?:string}
+export interface StaffMember {id:string;name:string;role:string;sector?:string;assignedTask?:string;status:'Active'|'Off duty'|'Inactive'|'Fired';orders:number;sales:number;shiftName?:string;shiftStart?:string;shiftEnd?:string;firedAt?:string}
 export interface Settings {restaurant:string;serviceFee:number;vat:boolean;tableCount:number;refreshInterval:number;logoImage?:string;seatLabels?:string[]}
 export interface ShiftRecord {id:string;employee:string;employeeRole:string;action:'Started'|'Left';timestamp:string;cash:number;accounts:number;openingFloat:number;closingCash:number;notes:string}
 export type RoomStatus='Available'|'Occupied'|'Reserved'|'Dirty'|'Cleaning'|'Maintenance'|'Inactive'

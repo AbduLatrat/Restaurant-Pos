@@ -1,10 +1,11 @@
-EMBER & OAK — RESTAURANT & HOTEL MANAGEMENT SYSTEM
+EMBER & OAK - RESTAURANT & HOTEL MANAGEMENT SYSTEM
 ===================================================
 
-FIVE DEDICATED OPERATION SCREENS
+ADMIN DASHBOARD AND FIVE OPERATION SCREENS
 
-The system provides five dedicated browser screens. Housekeeping and Maintenance share the Hotel Operations screen and can be switched using its tabs. Open these links after starting the development server:
+The system provides an Admin Dashboard and five dedicated operation screens. Housekeeping and Maintenance share the Hotel Operations screen and can be switched using its tabs. Open these links after starting the development server:
 
+- Admin Dashboard: http://localhost:5173/?screen=admin
 - Cashier / POS: http://localhost:5173/?screen=cashier
 - Kitchen Display (KDS): http://localhost:5173/?screen=kds
 - Waiter Ordering: http://localhost:5173/?screen=waiter

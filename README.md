@@ -13,6 +13,7 @@ Open the URL shown by Vite (normally `http://localhost:5173`).
 
 Dedicated screens:
 
+- Admin Dashboard: `http://localhost:5173/?screen=admin`
 - Cashier / POS: `http://localhost:5173/?screen=cashier`
 - Kitchen Display: `http://localhost:5173/?screen=kds`
 - Waiter Ordering: `http://localhost:5173/?screen=waiter`
